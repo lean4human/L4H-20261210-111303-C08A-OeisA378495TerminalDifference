@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The required label set has at least five elements. In particular the definition counts derangements on five labels at n=5.",
+      "clause": "derangements",
+      "conclusion": "Filtering Finset.univ by membership in derangements yields exactly the finite set of permutations described in the source COMMENTS.",
+      "definitions": "Mathlib derangements (Fin n) consists of permutations having no fixed point. Fin n is a choice of n distinct labels for S_n.",
+      "dependencies": "The target imports Mathlib and uses Equiv.Perm, Finset.univ and the library predicate derangements; the filter is classical and finite.",
+      "hypotheses": "No fixed point is a membership condition for the permutations being counted. The only external hypothesis on n is 5 ≤ n.",
+      "nonvacuity": "For n=5 the source table lists positive counts in columns 3 and 5, and five-cycles are derangements of five labels.",
+      "quantifiers": "The finite universe ranges over every permutation of Fin n, and membership in derangements requires every label to be moved.",
+      "scope_and_credit": "The no-fixed-point interpretation is explicitly stated in the COMMENTS of OEIS A378495, the entry credited to Peter Kagey.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=5 the tested columns are 3 and 5. The special source convention T(n,1)=0 has no bearing on these columns or any required larger n.",
+      "clause": "forbidden-cycle-count",
+      "conclusion": "a378495NoCycleCount n k is the number T(n,k) for the source-agreeing columns, with neither counts of individual cycles nor multiplicity weights.",
+      "definitions": "The universal predicate on cycleFactorsFinset expresses absence of a k-cycle for k≥2, and Finset.card counts all retained permutations.",
+      "dependencies": "Mathlib cycleFactorsFinset records nontrivial disjoint cycle factors and support.card gives their lengths. The definition uses the preceding derangement filter.",
+      "hypotheses": "The manuscript restricts the described columns to 2≤k≤n. Both k=n-2 and k=n satisfy this restriction automatically when n≥5.",
+      "nonvacuity": "The source gives nonzero counts 24 and 20 in these two columns for n=5. The universal filter defines actual finite cardinalities.",
+      "quantifiers": "Every derangement is tested against every cycle factor in its decomposition. For each such factor its support size must differ from k.",
+      "scope_and_credit": "The entry description supplies the forbidden-cycle counting interpretation. Its special first-column formula is outside the range used by the final conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint n=5 is included. Values of n below 5 are outside the requested implication, and there is no restriction on large n.",
+      "clause": "universal-domain",
+      "conclusion": "The target requires the equality at each natural n satisfying the stated bound, covering the complete universal conjecture.",
+      "definitions": "The variable n is the natural-number size of the permutation label set Fin n and the first argument to both counts.",
+      "dependencies": "The quantifier and order relation are ordinary Mathlib natural-number types and relations. No auxiliary conjecture or extra assumption is used.",
+      "hypotheses": "The lower bound 5 ≤ n is exactly the source condition n >= 5 and is the sole hypothesis of the frozen proposition.",
+      "nonvacuity": "There are admissible natural numbers, beginning with n=5. The existence of arbitrary larger natural numbers gives the unbounded domain.",
+      "quantifiers": "The phrase every natural number is implemented by ∀ n : ℕ, with the implication 5 ≤ n →. There is no upper bound or parity restriction.",
+      "scope_and_credit": "The final FORMULA line of the entry specifies n >= 5. The target preserves that hypothesis and uses the positive equality as the proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the first admissible row n=5, the source table gives T(5,3)=24 and T(5,5)=20, whose difference 4 agrees with 2! times 1 times 4 divided by 2.",
+      "clause": "terminal-equality",
+      "conclusion": "The left side subtracts the last-column count from the n-2-column count. The right side is (n-3)! times (n-4) times (n-1), divided by two over the rationals.",
+      "definitions": "The two summands are cardinalities of derangements excluding cycles of lengths n-2 and n respectively, and factorial is Nat.factorial.",
+      "dependencies": "The frozen target uses the two counting definitions, Nat.factorial, casts into ℚ and rational operations. The fixed upstream theorem is a later proof of this same obligation.",
+      "hypotheses": "The range n≥5 ensures that n-2 and n are source-agreeing columns and each of n-3, n-4 and n-1 is a genuine nonnegative difference.",
+      "nonvacuity": "The nonzero equality at n=5 illustrates the actual arithmetic obligation. All larger admissible n remain subject to the same symbolic equality.",
+      "quantifiers": "This equality is required for every natural n≥5 by the immediately preceding universal quantifier and implication in the target.",
+      "scope_and_credit": "The exact final FORMULA conjecture in revision 70 is registered with the positive equality. The adjacent difference formula and the row GCD conjecture are separate questions. The fixed TrureTuring result supplies the full proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=5 the natural index differences are 3, 2, 1 and 4 for n-2, n-3, n-4 and n-1 respectively, all valid, and rational division by two is defined.",
+      "clause": "rational-arithmetic",
+      "conclusion": "This arithmetic preserves the source equality with ordinary signed subtraction and exact division, avoiding any loss from natural-number truncation of the count difference.",
+      "definitions": "Each count is explicitly cast to ℚ before subtraction. The factorial and index differences are formed in ℕ and each factor is cast to ℚ before multiplying and dividing by two.",
+      "dependencies": "The target uses standard natural subtraction, Nat.factorial, the canonical casts ℕ into ℚ, and the rational field operations from Mathlib.",
+      "hypotheses": "The original lower bound ensures every natural index subtraction agrees with ordinary integer subtraction. The rational denominator is the nonzero constant two.",
+      "nonvacuity": "Rational casts are exact on finite cardinalities and natural factors, so admissible rows impose an ordinary numerical equality rather than an undefined division.",
+      "quantifiers": "The rational interpretation applies uniformly to every instance of the equality for natural n≥5, including all natural cardinalities involved.",
+      "scope_and_credit": "The rational reading faithfully expresses the displayed source formula using ordinary subtraction and division. It is also the explicit arithmetic type of the registered TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cb835d75bfa6a2c76829f96aa7184c48bb210f7f7d5a824d8caa0164067b3831",
+  "repository": "lean4human/L4H-20261210-111303-C08A-OeisA378495TerminalDifference",
+  "reviewer_operation": "site-review-LrUnIaDiHctJu8tuD1Z24aAArcn4XiRKDsC16XgKUGo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact final FORMULA line, the entry description and the derangement definition in COMMENTS account for every substantive obligation in the frozen README. The natural row quantifier and inclusive lower bound, permutation membership, forbidden-cycle predicate, two column indices, subtraction direction, factorial, both linear factors and rational division are present. The source convention in column one is outside both evaluated columns. The GCD and preceding adjacent difference conjectures are separately stated questions with different conclusions. The target is the full positive terminal difference equality, and the fixed upstream result matches that target under unfolding of the counting definitions.",
+  "source_digest": "c179bf13f0206200302d217aca972511ef7d6de27c292505c30720069c9af911",
+  "target_id": "proposition"
+}

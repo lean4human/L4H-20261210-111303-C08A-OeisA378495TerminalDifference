@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A derangement is a permutation with no fixed point.",
+      "id": "derangements",
+      "lean_fragment": "Finset.univ.filter (fun p => p ∈ derangements (Fin n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $2\\le k\\le n$, let $T(n,k)$ count the derangements in $S_n$ whose cycle decomposition has no cycle of length $k$.",
+      "id": "forbidden-cycle-count",
+      "lean_fragment": "((a378495Derangements n).filter\n      fun p => ∀ c ∈ p.cycleFactorsFinset, c.support.card ≠ k).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every natural number $n\\ge 5$,",
+      "id": "universal-domain",
+      "lean_fragment": "∀ n : ℕ, 5 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$T(n,n-2)-T(n,n)=\\frac{(n-3)!\\,(n-4)(n-1)}{2}.$$",
+      "id": "terminal-equality",
+      "lean_fragment": "(a378495NoCycleCount n (n - 2) : ℚ) - (a378495NoCycleCount n n : ℚ) =\n      ((n - 3).factorial : ℚ) * ((n - 4 : ℕ) : ℚ) * ((n - 1 : ℕ) : ℚ) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The counts are taken as rational numbers for the subtraction, and division by $2$ is in $\\mathbb{Q}$.",
+      "id": "rational-arithmetic",
+      "lean_fragment": "(a378495NoCycleCount n (n - 2) : ℚ) - (a378495NoCycleCount n n : ℚ) =\n      ((n - 3).factorial : ℚ) * ((n - 4 : ℕ) : ℚ) * ((n - 1 : ℕ) : ℚ) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ec7f95a77428f7610d3daee1db7aacce35c86270",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the complete terminal difference conjecture as a universal rational equality of cardinalities of actual finite sets of permutations. The fixed TrureTuring theorem result has the same definitions and proves this equality for every admissible row.",
+      "credit": "OEIS A378495 is credited to Peter Kagey, with entry date November 29, 2024. The conjecture appears in the final FORMULA line of revision 70. The formal solution is credited separately to TrureTuring, fixed at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The derangement triangle A378495 organizes permutations with no fixed point by a forbidden cycle length. The difference of columns $n-2$ and $n$ asks for a factorial expression valid throughout the unbounded range of rows.",
+      "statement": "For $2\\le k\\le n$, let $T(n,k)$ count the derangements in $S_n$ whose cycle decomposition has no cycle of length $k$. A derangement is a permutation with no fixed point. Show that for every natural number $n\\ge 5$,\n\n$$T(n,n-2)-T(n,n)=\\frac{(n-3)!\\,(n-4)(n-1)}{2}.$$",
+      "title": "Terminal difference conjecture for OEIS A378495"
+    },
+    "zh": {
+      "contribution": "冻结目标使用实际有限排列集合的基数，在有理数中表达原文的完整全称等式。固定版本的 TrureTuring 定理 result 具有相同定义、下界与结论，覆盖全部许可行号。",
+      "credit": "OEIS A378495 条目署名 Peter Kagey，条目日期为 2024 年 11 月 29 日，猜想见第 70 版 FORMULA 栏末行。形式化解答单独归于 TrureTuring，固定提交为 1161e97e2525bf5f234321685d4420c8c52f30a4。",
+      "motivation": "OEIS A378495 按禁用循环长度组织没有不动点的排列。原文末列差猜想要求对无上界的自然数行号给出第 $n-2$ 列与第 $n$ 列错排数之差的阶乘闭式。",
+      "statement": "对 $2\\le k\\le n$，令 $T(n,k)$ 为 $S_n$ 中循环分解不含长度为 $k$ 的循环的错排数。错排是没有不动点的排列。证明对每个自然数 $n\\ge 5$，\n\n$$T(n,n-2)-T(n,n)=\\frac{(n-3)!\\,(n-4)(n-1)}{2}.$$",
+      "title": "OEIS A378495 的末列差猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111303-C08A-OeisA378495TerminalDifference",
+  "review_scope": {
+    "boundary_cases": "The lower endpoint n=5 is included, with counts T(5,3)=24 and T(5,5)=20 from the source table. No value below n=5 is required, and the special first-column convention is outside the compared columns.",
+    "correspondence": {
+      "conclusion": "The frozen target subtracts the n-column count from the n-2-column count and equates it to the factorial of n-3 times n-4 times n-1 divided by two in ℚ.",
+      "correspondence": "Each source obligation is anchored in the exact frozen README and corresponding Lean fragment. The two cardinalities, universal quantifier, lower bound, sign, product and division match in both languages and in the upstream result.",
+      "definitions": "The description defines T(n,k) by forbidden k-cycles of derangements, and COMMENTS defines derangement by absence of fixed points. The frozen filter agrees on the columns k≥2 used in the conjecture.",
+      "hypotheses": "The sole external condition is that the natural row number n be at least five. The range of the two forbidden lengths follows from this condition.",
+      "reviewer": "site-review-LrUnIaDiHctJu8tuD1Z24aAArcn4XiRKDsC16XgKUGo",
+      "scope": "This review covers the final FORMULA conjecture only. The COMMENTS row GCD conjecture and the preceding FORMULA adjacent difference conjecture have distinct source coordinates and are independent questions.",
+      "source_statement": "The final FORMULA line of OEIS A378495 in revision 70 states the terminal difference conjecture for all n≥5, with the product of factorial and two linear factors divided by two."
+    },
+    "dependencies": "The target imports Mathlib and defines its own derangement and cycle-exclusion counts using standard permutation, finite-set, natural-number and rational-number operations. The registered proposition adds no assumptions of counting identities or upstream results.",
+    "domains": "n and k are natural numbers and permutations act on Fin n. Required columns are n-2 and n, both in 2≤k≤n. Counts and indices are natural before casting, and the outer equality is in ℚ.",
+    "nonvacuity": "The admissible natural-number domain is nonempty and unbounded. Both compared finite sets are well defined for every admissible row, and the source table at n=5 illustrates the equality without restricting its universal scope.",
+    "preparer": "site-publication-ec7f95a77428f7610d3daee1db7aacce35c86270",
+    "reviewer": "site-review-LrUnIaDiHctJu8tuD1Z24aAArcn4XiRKDsC16XgKUGo",
+    "source_sha256": "c179bf13f0206200302d217aca972511ef7d6de27c292505c30720069c9af911",
+    "target_digest": "d096962b36172bf2007b3446be5fa7d82624478e050604883509e0818fbf4d20"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Kagey"
+    ],
+    "locator": "Revision 70, FORMULA, final line, “Conjecture: T(n,n-2) - T(n,n)   = (n-3)!*(n-4)*(n-1)/2 for n >= 5.”",
+    "path": "README.md",
+    "prior_credit": "TrureTuring proves the full conjecture in D5.S3.Combinatorics.Derangements.TerminalDifference.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "ec7f95a77428f7610d3daee1db7aacce35c86270",
+    "sha256": "c179bf13f0206200302d217aca972511ef7d6de27c292505c30720069c9af911"
+  },
+  "source_digest": "c179bf13f0206200302d217aca972511ef7d6de27c292505c30720069c9af911",
+  "sources": {
+    "README.md": {
+      "sha256": "c179bf13f0206200302d217aca972511ef7d6de27c292505c30720069c9af911"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Equiv\n\n/-- The permutations of the labels in Fin n with no fixed point. -/\nnoncomputable def a378495Derangements (n : ℕ) : Finset (Perm (Fin n)) := by\n  classical\n  exact Finset.univ.filter (fun p => p ∈ derangements (Fin n))\n\n/-- The count of derangements with no cycle of length k. -/\nnoncomputable def a378495NoCycleCount (n k : ℕ) : ℕ := by\n  classical\n  exact\n    ((a378495Derangements n).filter\n      fun p => ∀ c ∈ p.cycleFactorsFinset, c.support.card ≠ k).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 5 ≤ n →\n    (a378495NoCycleCount n (n - 2) : ℚ) - (a378495NoCycleCount n n : ℚ) =\n      ((n - 3).factorial : ℚ) * ((n - 4 : ℕ) : ℚ) * ((n - 1 : ℕ) : ℚ) / 2\n",
+    "state": "preparing",
+    "target_digest": "d096962b36172bf2007b3446be5fa7d82624478e050604883509e0818fbf4d20"
+  },
+  "target_id": "proposition"
+}
