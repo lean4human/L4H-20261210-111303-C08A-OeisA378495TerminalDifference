@@ -24,6 +24,30 @@
           "value": "公式给出了两种禁用循环长度下的错排数之差的闭式。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower endpoint n=5 is included, with counts T(5,3)=24 and T(5,5)=20 from the source table. No value below n=5 is required, and the special first-column convention is outside the compared columns.",
+        "correspondence": {
+          "conclusion": "The frozen target subtracts the n-column count from the n-2-column count and equates it to the factorial of n-3 times n-4 times n-1 divided by two in ℚ.",
+          "correspondence": "Each source obligation is anchored in the exact frozen README and corresponding Lean fragment. The two cardinalities, universal quantifier, lower bound, sign, product and division match in both languages and in the upstream result.",
+          "definitions": "The description defines T(n,k) by forbidden k-cycles of derangements, and COMMENTS defines derangement by absence of fixed points. The frozen filter agrees on the columns k≥2 used in the conjecture.",
+          "hypotheses": "The sole external condition is that the natural row number n be at least five. The range of the two forbidden lengths follows from this condition.",
+          "reviewer": "site-review-LrUnIaDiHctJu8tuD1Z24aAArcn4XiRKDsC16XgKUGo",
+          "scope": "This review covers the final FORMULA conjecture only. The COMMENTS row GCD conjecture and the preceding FORMULA adjacent difference conjecture have distinct source coordinates and are independent questions.",
+          "source_statement": "The final FORMULA line of OEIS A378495 in revision 70 states the terminal difference conjecture for all n≥5, with the product of factorial and two linear factors divided by two."
+        },
+        "dependencies": "The target imports Mathlib and defines its own derangement and cycle-exclusion counts using standard permutation, finite-set, natural-number and rational-number operations. The registered proposition adds no assumptions of counting identities or upstream results.",
+        "domains": "n and k are natural numbers and permutations act on Fin n. Required columns are n-2 and n, both in 2≤k≤n. Counts and indices are natural before casting, and the outer equality is in ℚ.",
+        "evidence": {
+          "audit_sha256": "442f1352635c04e49db5960fdffbb06f9d37a0cb5225e19bc1071a475e1553f5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cb835d75bfa6a2c76829f96aa7184c48bb210f7f7d5a824d8caa0164067b3831"
+        },
+        "nonvacuity": "The admissible natural-number domain is nonempty and unbounded. Both compared finite sets are well defined for every admissible row, and the source table at n=5 illustrates the equality without restricting its universal scope.",
+        "preparer": "site-publication-ec7f95a77428f7610d3daee1db7aacce35c86270",
+        "reviewer": "site-review-LrUnIaDiHctJu8tuD1Z24aAArcn4XiRKDsC16XgKUGo",
+        "source_sha256": "c179bf13f0206200302d217aca972511ef7d6de27c292505c30720069c9af911",
+        "target_digest": "d096962b36172bf2007b3446be5fa7d82624478e050604883509e0818fbf4d20"
+      },
       "source": {
         "authors": [
           "Peter Kagey"
@@ -34,7 +58,7 @@
         "revision": "ec7f95a77428f7610d3daee1db7aacce35c86270",
         "sha256": "c179bf13f0206200302d217aca972511ef7d6de27c292505c30720069c9af911"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d096962b36172bf2007b3446be5fa7d82624478e050604883509e0818fbf4d20"
     }
   }
